@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sorted_ai_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sorted_ai_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - sorted_ai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sorted_ai_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sorted_ai_pgdata:
